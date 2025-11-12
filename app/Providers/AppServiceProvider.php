@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Reserva;
+use App\Policies\ReservaPolicy;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Gate::define('admin', function ($user) {
+            return $user->isAdmin();
+        });
+
+        Gate::policy(Reserva::class, ReservaPolicy::class);
+    }
+}
