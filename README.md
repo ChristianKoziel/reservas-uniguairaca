@@ -1,233 +1,219 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>UniGuairacá — Sistema de Reservas de Salas</title>
+<h1 align="center">🏫 Sistema de Reservas de Salas - UniGuairacá</h1>
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<p align="center">
+  Sistema web desenvolvido em <b>Laravel</b> para gerenciamento de reservas de salas e auditórios do <b>Centro Universitário UniGuairacá</b>.
+</p>
 
-  <!-- Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12.37.0-red?style=flat-square" />
+  <img src="https://img.shields.io/badge/PHP-8.3-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/MySQL-5.7-green?style=flat-square" />
+  <img src="https://img.shields.io/badge/Bootstrap-5-blueviolet?style=flat-square" />
+</p>
 
-  <!-- Badges (ex.: shields.io) - você pode substituir pelos seus links -->
-  <meta name="description" content="Sistema web em Laravel para gerenciamento de reservas de salas do Centro Universitário UniGuairacá.">
+<hr/>
 
-  <style>
-    :root{
-      --brand-blue:#2b77b9;
-      --brand-blue-dark:#1e5a8a;
-      --glass: rgba(255,255,255,0.06);
-      --card-radius: 14px;
-    }
-    body{
-      background: linear-gradient(180deg,#f6f9fc 0%, #eef6fb 100%);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      color:#213547;
-      -webkit-font-smoothing:antialiased;
-    }
-    .hero{
-      background: linear-gradient(90deg,var(--brand-blue), var(--brand-blue-dark));
-      color:#fff;
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: 0 10px 30px rgba(43,119,185,0.15);
-    }
-    .feature {
-      border-radius: var(--card-radius);
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(36,59,85,0.06);
-      padding: 20px;
-      height:100%;
-    }
-    .tech-badge {
-      display:inline-flex;
-      gap:8px;
-      align-items:center;
-      background:var(--glass);
-      padding:8px 10px;
-      border-radius:999px;
-      color:#fff;
-      font-weight:600;
-      font-size:13px;
-      margin-right:8px;
-    }
-    .cta-btn{
-      border-radius:10px;
-      padding:10px 18px;
-      font-weight:600;
-      box-shadow: 0 6px 18px rgba(30,90,138,0.18);
-    }
-    .small-muted { color:#6b7c89; }
-    pre.install { background:#0f1724; color:#dbeafe; padding:14px; border-radius:10px; overflow:auto; }
-    .screenshot-placeholder {
-      border-radius:10px;
-      background: linear-gradient(90deg, rgba(43,119,185,0.05), rgba(30,90,138,0.04));
-      border:1px dashed rgba(43,119,185,0.12);
-      min-height:140px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color: #2b77b9;
-      font-weight:700;
-    }
-    footer.small { color:#94a3b8; font-size:13px; }
-    @media (max-width:576px){
-      .hero { padding:22px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container py-5">
+<h2>📋 Sobre o Projeto</h2>
+<p>
+Este sistema foi desenvolvido para resolver o problema de <b>conflitos de agendamento de salas</b> na UniGuairacá, permitindo que professores consultem disponibilidade e façam reservas de forma organizada, enquanto administradores gerenciam todo o sistema.
+</p>
 
-    <!-- HERO -->
-    <div class="hero mb-4">
-      <div class="row align-items-center">
-        <div class="col-md-8">
-          <h1 class="mb-1"><i class="fas fa-door-open me-2"></i>UniGuairacá — Sistema de Reservas de Salas</h1>
-          <p class="mb-3 small-muted">Sistema web em Laravel para agendamento e gestão de salas e auditórios — pensado para professores e administradores.</p>
+<hr/>
 
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="badge bg-light text-dark"><i class="fas fa-check-circle me-1"></i> Autenticação (Admin & Professor)</span>
-            <span class="badge bg-light text-dark"><i class="fas fa-calendar-alt me-1"></i> Validação de conflitos</span>
-            <span class="badge bg-light text-dark"><i class="fas fa-chart-pie me-1"></i> Dashboard & Relatórios</span>
-          </div>
+<h2>🎯 Funcionalidades Principais</h2>
+<ul>
+  <li>👥 Dois tipos de usuário: Administrador e Professor</li>
+  <li>🚪 Gestão de Salas: CRUD completo de salas e auditórios</li>
+  <li>📅 Sistema de Reservas: Agendamento com validação de conflitos</li>
+  <li>🔍 Consulta de Disponibilidade: Visualização em tempo real</li>
+  <li>📊 Dashboard: Estatísticas e relatórios</li>
+  <li>🎨 Interface Responsiva: Design moderno com Bootstrap</li>
+</ul>
 
-          <div class="mt-4">
-            <a href="#instalacao" class="btn btn-light cta-btn me-2"><i class="fas fa-rocket me-2"></i>Rodar localmente</a>
-            <a href="#funcionalidades" class="btn btn-outline-light cta-btn"><i class="fas fa-list me-2"></i>Ver funcionalidades</a>
-          </div>
-        </div>
-        <div class="col-md-4 text-md-end mt-3 mt-md-0">
-          <div class="tech-badge"><i class="fab fa-laravel"></i>&nbsp; Laravel 12.37.0</div>
-          <div class="tech-badge"><i class="fab fa-php"></i>&nbsp; PHP 8.3.17</div>
-          <div class="tech-badge"><i class="fas fa-database"></i>&nbsp; MySQL</div>
-        </div>
-      </div>
-    </div>
+<hr/>
 
-    <!-- SUMMARY / QUICK INFO -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-8">
-        <div class="feature">
-          <h5><i class="fas fa-info-circle me-2"></i>Sobre o projeto</h5>
-          <p class="mb-0 small-muted">
-            Resolva conflitos de agenda com um CRUD completo de salas, consulta de disponibilidade em tempo real, e um painel administrativo para controlar reservas e usuários.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="feature">
-          <h6 class="mb-2">Credenciais de teste</h6>
-          <ul class="mb-0">
-            <li><strong>Admin</strong> — admin@uniguairaca.edu.br / admin123</li>
-            <li><strong>Prof</strong> — prof1@uniguairaca.edu.br / professor123</li>
-            <li><strong>Prof</strong> — prof2@uniguairaca.edu.br / professor123</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<h2>🛠️ Tecnologias Utilizadas</h2>
+<ul>
+  <li><b>Backend:</b> Laravel 12.37.0</li>
+  <li><b>Frontend:</b> Bootstrap 5, Blade Templates</li>
+  <li><b>Banco de Dados:</b> MySQL</li>
+  <li><b>Autenticação:</b> Laravel Breeze</li>
+  <li><b>Icons:</b> Font Awesome</li>
+  <li><b>PHP:</b> 8.3.17</li>
+</ul>
 
-    <!-- FEATURES -->
-    <div id="funcionalidades" class="row gy-4 mb-4">
-      <div class="col-md-4">
-        <div class="feature text-center">
-          <i class="fas fa-users fa-2x mb-2" style="color:var(--brand-blue)"></i>
-          <h6>Usuários</h6>
-          <p class="small-muted">Admin e Professores com permissões separadas.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="feature text-center">
-          <i class="fas fa-door-open fa-2x mb-2" style="color:var(--brand-blue)"></i>
-          <h6>Gestão de Salas</h6>
-          <p class="small-muted">CRUD completo para salas e auditórios.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="feature text-center">
-          <i class="fas fa-calendar-plus fa-2x mb-2" style="color:var(--brand-blue)"></i>
-          <h6>Reservas</h6>
-          <p class="small-muted">Agendamento com verificação automática de conflitos.</p>
-        </div>
-      </div>
-    </div>
+<hr/>
 
-    <!-- INSTALL -->
-    <div id="instalacao" class="row mb-4">
-      <div class="col-lg-7">
-        <div class="feature">
-          <h5><i class="fas fa-download me-2"></i>Instalação Rápida</h5>
-          <ol class="small-muted">
-            <li>Clone o repositório: <code>git clone https://github.com/ChristianKoziel/reservas-uniguairaca.git</code></li>
-            <li>Instale dependências: <code>composer install</code></li>
-            <li>Copie o .env e gere a chave: <code>cp .env.example .env &amp;&amp; php artisan key:generate</code></li>
-            <li>Configure o banco e rode as migrações: <code>php artisan migrate --seed</code></li>
-            <li>Compile assets: <code>npm install &amp;&amp; npm run build</code></li>
-            <li>Execute: <code>php artisan serve</code> (acessar <code>http://localhost:8000</code>)</li>
-          </ol>
-          <pre class="install"><code>php artisan migrate --seed
-npm install
-npm run build
-php artisan serve</code></pre>
-        </div>
-      </div>
+<h2>🚀 Instalação Rápida</h2>
 
-      <div class="col-lg-5">
-        <div class="feature">
-          <h6 class="mb-2">Comandos úteis</h6>
-          <ul class="small-muted mb-0">
-            <li><code>php artisan migrate:fresh --seed</code> — recriar banco</li>
-            <li><code>php artisan route:list</code> — ver rotas</li>
-            <li><code>php artisan config:clear</code> — limpar cache</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<h3>📦 Pré-requisitos</h3>
+<ul>
+  <li>PHP 8.3+</li>
+  <li>Composer</li>
+  <li>MySQL 5.7+</li>
+  <li>Node.js 16+</li>
+</ul>
 
-    <!-- SCREENSHOT & CTA -->
-    <div class="row mb-4">
-      <div class="col-md-8">
-        <div class="feature">
-          <h5><i class="fas fa-image me-2"></i>Prévia</h5>
-          <div class="screenshot-placeholder mb-2">Coloque aqui uma imagem/screenshot do Dashboard</div>
-          <p class="small-muted mb-0">Dica: capture o painel administrativo com as estatísticas e salve em <code>/docs/screenshots/dashboard.png</code>.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="feature text-center">
-          <h6>Deseja personalizar?</h6>
-          <p class="small-muted">Trocar cores, logos ou credenciais é fácil — edite as variáveis SCSS/CSS e as seeds.</p>
-          <a href="#" class="btn btn-primary mt-2">Fazer Fork</a>
-        </div>
-      </div>
-    </div>
+<h3>⚙️ Passo a Passo para Rodar o Projeto</h3>
 
-    <!-- ABOUT & CONTACT -->
-    <div class="row mb-4">
-      <div class="col-md-8">
-        <div class="feature">
-          <h5><i class="fas fa-user-gear me-2"></i>Sobre o Desenvolvedor</h5>
-          <p class="mb-1 small-muted"><strong>Christian Koziel</strong> — Desenvolvedor |  Análise e Desenvolvimento de Sistemas</p>
-          <p class="mb-0 small-muted">GitHub: <a href="https://github.com/ChristianKoziel" target="_blank">ChristianKoziel</a> · Email: <a href="mailto:christiankoziel@hotmail.com">christiankoziel@hotmail.com</a></p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="feature text-center">
-          <h6>Licença</h6>
-          <p class="small-muted mb-0">Projeto acadêmico — consulte o arquivo <code>LICENSE</code>.</p>
-        </div>
-      </div>
-    </div>
+<ol>
+  <li><b>Clone o repositório:</b>
+    <pre><code>git clone https://github.com/ChristianKoziel/reservas-uniguairaca.git
+cd reservas-uniguairaca</code></pre>
+  </li>
 
-    <footer class="text-center py-3 small">
-      <div>Feito com <i class="fas fa-heart text-danger"></i> por <strong>Christian Koziel</strong> · UniGuairacá — 2025</div>
-    </footer>
+  <li><b>Instale as dependências PHP:</b>
+    <pre><code>composer install</code></pre>
+  </li>
 
-  </div>
+  <li><b>Configure o ambiente:</b>
+    <pre><code>cp .env.example .env
+php artisan key:generate</code></pre>
+  </li>
 
-  <!-- Bootstrap JS (opcional) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+  <li><b>Configure o banco de dados no arquivo .env:</b>
+    <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=reservas_uniguairaca
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+  </li>
+
+  <li><b>Execute as migrações e seeders:</b>
+    <pre><code>php artisan migrate --seed</code></pre>
+  </li>
+
+  <li><b>Instale e compile os assets:</b>
+    <pre><code>npm install
+npm run build</code></pre>
+  </li>
+
+  <li><b>Inicie o servidor:</b>
+    <pre><code>php artisan serve</code></pre>
+  </li>
+
+  <li><b>Acesse o sistema:</b>
+    <pre><code>http://localhost:8000</code></pre>
+  </li>
+</ol>
+
+<hr/>
+
+<h2>👤 Credenciais de Acesso</h2>
+<p><b>Administrador:</b><br>
+Email: <code>admin@uniguairaca.edu.br</code><br>
+Senha: <code>admin123</code></p>
+
+<p><b>Professores (2 usuários de teste):</b><br>
+Email: <code>prof1@uniguairaca.edu.br</code> | Senha: <code>professor123</code><br>
+Email: <code>prof2@uniguairaca.edu.br</code> | Senha: <code>professor123</code></p>
+
+<hr/>
+
+<h2>🎮 Como Usar o Sistema</h2>
+
+<h3>👨‍🏫 Para Professores</h3>
+<ol>
+  <li>Faça login com <code>prof1@uniguairaca.edu.br</code> / <code>professor123</code></li>
+  <li>Consulte a disponibilidade de salas na aba <b>“Disponibilidade”</b></li>
+  <li>Faça reservas informando data, horário e motivo</li>
+  <li>Acompanhe suas reservas em <b>“Minhas Reservas”</b></li>
+</ol>
+
+<h3>👨‍💼 Para Administradores</h3>
+<ol>
+  <li>Faça login com <code>admin@uniguairaca.edu.br</code> / <code>admin123</code></li>
+  <li>Acesse o painel administrativo no menu <b>“Admin”</b></li>
+  <li>Cadastre novas salas em <b>“Nova Sala”</b></li>
+  <li>Gerencie professores em <b>“Gerenciar Professores”</b></li>
+  <li>Visualize todas as reservas do sistema</li>
+</ol>
+
+<hr/>
+
+<h2>🗂️ Estrutura do Banco de Dados</h2>
+<ul>
+  <li><b>users</b> - Usuários do sistema (admins e professores)</li>
+  <li><b>salas</b> - Salas e auditórios disponíveis</li>
+  <li><b>reservas</b> - Reservas realizadas</li>
+  <li><b>sessions</b> - Sessões de usuário</li>
+  <li><b>migrations</b> - Controle de migrações</li>
+</ul>
+
+<hr/>
+
+<h2>🔧 Comandos Úteis para Desenvolvimento</h2>
+<pre><code># Recriar todo o banco com dados de teste
+php artisan migrate:fresh --seed
+
+# Limpar todo o cache
+php artisan config:clear
+php artisan cache:clear
+php artisan view:clear
+php artisan route:clear
+
+# Ver todas as rotas disponíveis
+php artisan route:list
+
+# Executar testes (se houver)
+php artisan test
+</code></pre>
+
+<hr/>
+
+<h2>🐛 Solução de Problemas Comuns</h2>
+
+<p><b>Erro de migração:</b></p>
+<pre><code>php artisan migrate:fresh --seed</code></pre>
+
+<p><b>Erro de assets:</b></p>
+<pre><code>npm run build</code></pre>
+
+<p><b>Erro de permissões (Linux/Mac):</b></p>
+<pre><code>chmod -R 775 storage bootstrap/cache</code></pre>
+
+<hr/>
+
+<h2>🎨 Personalização</h2>
+<p>O sistema usa as cores institucionais da UniGuairacá:</p>
+<ul>
+  <li>Azul Principal: <code>#2b77b9</code></li>
+  <li>Azul Escuro: <code>#1e5a8a</code></li>
+</ul>
+
+<hr/>
+
+<h2>📝 Funcionalidades Implementadas</h2>
+<ul>
+  <li>✅ Autenticação com dois níveis de acesso</li>
+  <li>✅ CRUD completo de salas</li>
+  <li>✅ Sistema de reservas com validação de conflitos</li>
+  <li>✅ Consulta de disponibilidade visual</li>
+  <li>✅ Dashboard administrativo</li>
+  <li>✅ Gestão de usuários professores</li>
+  <li>✅ Interface responsiva</li>
+  <li>✅ Validações em português</li>
+</ul>
+
+<hr/>
+
+<h2>👨‍💻 Desenvolvedor</h2>
+<p>
+<b>Christian Koziel</b><br>
+📧 <a href="mailto:christiankoziel@hotmail.com">christiankoziel@hotmail.com</a><br>
+🐙 <a href="https://github.com/ChristianKoziel" target="_blank">@ChristianKoziel</a>
+</p>
+
+<hr/>
+
+<h2>📄 Licença</h2>
+<p>
+Este projeto foi desenvolvido para fins acadêmicos como trabalho da disciplina de <b>Desenvolvimento Web</b> do <b>Centro Universitário UniGuairacá</b>.
+</p>
+
+<hr/>
+
+<p><b>💡 Dica:</b> Após instalar, teste primeiro como <b>Administrador</b> para cadastrar salas, depois como <b>Professor</b> para fazer reservas!</p>
+
+<p><b>⚠️ Nota:</b> Sistema desenvolvido para o curso de <b>Análise e Desenvolvimento de Sistemas</b> da UniGuairacá - 2025.</p>
