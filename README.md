@@ -175,12 +175,7 @@ php artisan test
 
 <hr/>
 
-<h2>🎨 Personalização</h2>
-<p>O sistema usa as cores institucionais da UniGuairacá:</p>
-<ul>
-  <li>Azul Principal: <code>#2b77b9</code></li>
-  <li>Azul Escuro: <code>#1e5a8a</code></li>
-</ul>
+
 
 <hr/>
 
