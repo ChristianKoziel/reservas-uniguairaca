@@ -176,9 +176,6 @@ php artisan test
 <hr/>
 
 
-
-<hr/>
-
 <h2>📝 Funcionalidades Implementadas</h2>
 <ul>
   <li>✅ Autenticação com dois níveis de acesso</li>
